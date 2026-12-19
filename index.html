@@ -1,0 +1,2401 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tenglamalar Akademiyasi</title>
+  <style>
+    /* =========================================
+       1. DESIGN TOKENS & THEMES (Light / Dark)
+       ========================================= */
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --border: #CBD5E1;
+      --border-strong: #94A3B8;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --primary: #1E3A8A;
+      --primary-hover: #172554;
+      --primary-soft: #DBEAFE;
+      --accent: #0284C7;
+      --accent-soft: #E0F2FE;
+      --success: #059669;
+      --success-soft: #D1FAE5;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --danger: #DC2626;
+      --danger-soft: #FEE2E2;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 10px 25px rgba(15, 23, 42, 0.12);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --radius-lg: 18px;
+      --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-2: #1E293B;
+      --border: #334155;
+      --border-strong: #475569;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --primary: #3B82F6;
+      --primary-hover: #2563EB;
+      --primary-soft: #1E3A8A;
+      --accent: #38BDF8;
+      --accent-soft: #0C4A6E;
+      --success: #10B981;
+      --success-soft: #064E3B;
+      --amber: #F59E0B;
+      --amber-soft: #78350F;
+      --danger: #F87171;
+      --danger-soft: #7F1D1D;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* =========================================
+       2. LAYOUT, HEADER & NAVIGATION
+       ========================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .xp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      color: var(--amber);
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: 1px solid var(--amber);
+    }
+    html[data-theme="dark"] .xp-pill { color: #FCD34D; }
+
+    .nav-bar {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 12px 8px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-bar::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .nav-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .main-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================
+       3. CARDS, BUTTONS, BADGES & INPUTS
+       ========================================= */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .muted { color: var(--text-muted); }
+    .small { font-size: 0.86rem; }
+
+    .btn {
+      min-height: 44px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.14s ease;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-2); transform: translateY(-1px); }
+    .btn:active:not(:disabled) { transform: translateY(0); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-accent:hover:not(:disabled) { filter: brightness(0.92); }
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .btn-success:hover:not(:disabled) { filter: brightness(0.92); }
+    .btn-danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+    .btn-amber {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #fff;
+    }
+    .btn-icon {
+      min-width: 44px;
+      padding: 8px;
+    }
+    .btn-sm {
+      min-height: 38px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .badge-success { background: var(--success-soft); color: var(--success); border-color: var(--success); }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+    html[data-theme="dark"] .badge-primary { color: #93C5FD; }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); }
+
+    .input, .select {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .input:focus, .select:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+    .input-math {
+      font-family: var(--mono);
+      font-size: 1.25rem;
+      letter-spacing: 0.02em;
+    }
+
+    .grid { display: grid; gap: 16px; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .grid-stats { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+
+    .flex-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .flex-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+
+    /* =========================================
+       4. HERO & HOME
+       ========================================= */
+    .hero {
+      background: linear-gradient(135deg, #1E3A8A 0%, #0284C7 100%);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 900; }
+    .hero p { margin: 0 0 18px; max-width: 720px; opacity: 0.94; font-size: 1.02rem; }
+    .hero .btn-ghost {
+      background: rgba(255,255,255,0.16);
+      border-color: rgba(255,255,255,0.35);
+      color: #fff;
+    }
+    .hero .btn-ghost:hover { background: rgba(255,255,255,0.28); }
+    .hero .btn-white {
+      background: #fff;
+      border-color: #fff;
+      color: #1E3A8A;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-val { font-size: 1.6rem; font-weight: 900; color: var(--primary); }
+    .stat-lbl { font-size: 0.82rem; font-weight: 600; color: var(--text-muted); margin-top: 2px; }
+
+    .method-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .method-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .method-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    /* =========================================
+       5. LESSONS & STEP PLAYBACK
+       ========================================= */
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .sub-tab {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sub-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    html[data-theme="dark"] .sub-tab.active { color: #fff; }
+    .sub-tab.done { border-color: var(--success); }
+
+    .step-box {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      background: var(--surface);
+      transition: all 0.2s ease;
+    }
+    .step-box.active-step {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: var(--shadow-sm);
+    }
+    .step-box.hidden-step { opacity: 0.35; }
+    .step-math {
+      font-family: var(--mono);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    html[data-theme="dark"] .step-math { color: #93C5FD; }
+    .step-note { font-size: 0.92rem; color: var(--text-muted); margin-top: 4px; }
+    .verify-box {
+      background: var(--success-soft);
+      border: 1.5px solid var(--success);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+      margin-top: 12px;
+      font-weight: 700;
+    }
+    .progress-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .p-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--border);
+      transition: all 0.2s;
+    }
+    .p-dot.filled { background: var(--accent); width: 22px; }
+
+    .svg-stage {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      overflow-x: auto;
+    }
+    .svg-stage svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+
+    /* =========================================
+       6. TAROZI LAB (BALANCE SCALE)
+       ========================================= */
+    .scale-wrap {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .scale-beam {
+      transform-origin: 300px 100px;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pan-eq {
+      font-family: var(--mono);
+      font-size: clamp(1.2rem, 2.8vw, 1.8rem);
+      font-weight: 900;
+      padding: 12px 18px;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-sm);
+      display: inline-block;
+      margin: 12px 0;
+    }
+    .pulse-badge {
+      display: inline-block;
+      animation: popIn 0.35s ease;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      60% { transform: scale(1.08); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .history-log {
+      max-height: 220px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      background: var(--surface-2);
+      font-family: var(--mono);
+      font-size: 0.88rem;
+    }
+    .history-item {
+      padding: 6px 8px;
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .history-item:last-child { border-bottom: none; }
+
+    /* =========================================
+       7. SMART SOLVER KEYPAD
+       ========================================= */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    @media (max-width: 520px) {
+      .keypad { grid-template-columns: repeat(4, 1fr); }
+    }
+    .key-btn {
+      min-height: 46px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .key-btn:hover { background: var(--primary-soft); color: var(--primary); }
+    .chip {
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+
+    /* =========================================
+       8. PRACTICE & GAME
+       ========================================= */
+    .err-step {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      margin-bottom: 8px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    .err-step:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .err-step.wrong-pick { border-color: var(--amber); background: var(--amber-soft); }
+    .err-step.right-pick { border-color: var(--success); background: var(--success-soft); }
+    .err-step.actual-error { border-color: var(--danger); background: var(--danger-soft); }
+
+    .timer-bar-wrap {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .timer-bar {
+      height: 100%;
+      background: var(--accent);
+      width: 100%;
+      transition: width 0.25s linear;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    th { background: var(--surface-2); font-weight: 800; }
+
+    /* =========================================
+       9. WORKSHEET & PRINT STYLES (Monochrome)
+       ========================================= */
+    .ws-sheet {
+      background: #fff;
+      color: #000;
+      border: 1.5px solid #000;
+      border-radius: 8px;
+      padding: 24px;
+    }
+    .ws-header {
+      border-bottom: 2px solid #000;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .ws-title { margin: 0; font-size: 1.35rem; font-weight: 900; color: #000; }
+    .ws-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 640px) {
+      .ws-grid { grid-template-columns: 1fr; }
+    }
+    .ws-item {
+      border: 1px solid #000;
+      border-radius: 6px;
+      padding: 10px 12px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .ws-num {
+      display: inline-flex;
+      width: 24px;
+      height: 24px;
+      border: 1.5px solid #000;
+      border-radius: 4px;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-right: 8px;
+    }
+    .ws-eq {
+      font-family: var(--mono);
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #000;
+    }
+    .ws-line {
+      border-bottom: 1px dotted #555;
+      height: 22px;
+    }
+    .ws-answer-key {
+      margin-top: 24px;
+      border-top: 2px solid #000;
+      padding-top: 14px;
+    }
+    .ws-key-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 0.92rem;
+    }
+
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: #fff !important; color: #000 !important; }
+      .app-header, .no-print, #tab-home, #tab-lessons, #tab-balance, #tab-solver, #tab-practice {
+        display: none !important;
+      }
+      #tab-worksheet { display: block !important; }
+      .main-container { max-width: none; padding: 0; margin: 0; }
+      .ws-sheet {
+        border: none;
+        padding: 0;
+        border-radius: 0;
+      }
+      .ws-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+      .ws-answer-key {
+        page-break-before: always;
+        break-before: page;
+        border-top: none;
+        padding-top: 0;
+      }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-lg);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" id="brand-home" title="Bosh sahifaga qaytish">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"/><path d="M5 7h14"/><path d="M3 13l2-6 2 6a2 2 0 0 1-4 0z"/><path d="M17 13l2-6 2 6a2 2 0 0 1-4 0z"/>
+          </svg>
+        </div>
+        <div>
+          Tenglamalar Akademiyasi
+          <span class="brand-sub">4–9-sinf &amp; Olimpiada • Oflayn platforma</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="xp-pill" id="header-xp">⭐ 0 XP • 1-daraja</div>
+        <button class="btn btn-icon" id="btn-sound" title="Ovozni yoqish / oʻchirish" aria-label="Ovoz">🔊</button>
+        <button class="btn btn-icon" id="btn-theme" title="Tungi / Kunduzgi rejim" aria-label="Mavzu">🌙</button>
+      </div>
+    </div>
+
+    <nav class="nav-bar" role="tablist" aria-label="Asosiy boʻlimlar">
+      <button class="nav-btn active" data-tab="home">🏠 Bosh sahifa</button>
+      <button class="nav-btn" data-tab="lessons">📘 Darslar</button>
+      <button class="nav-btn" data-tab="balance">⚖️ Tarozi Lab</button>
+      <button class="nav-btn" data-tab="solver">🧮 Aqlli Yechuvchi</button>
+      <button class="nav-btn" data-tab="practice">🎮 Mashq &amp; Oʻyin</button>
+      <button class="nav-btn" data-tab="worksheet">🖨️ Ish Varagʻi</button>
+    </nav>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ================= 1. BOSH SAHIFA ================= -->
+    <section id="tab-home" class="tab-panel active">
+      <div class="hero">
+        <h1>Tenglamalarni chuqur va oson oʻrganing!</h1>
+        <p>4-sinfdagi qism-butun modellaridan tortib, 5–6-sinf koʻp qadamli tenglamalari, Olimpiada usullari, modul, kvadrat tenglama va 2×2 sistemalargacha — barchasi bitta interaktiv oflayn platformada.</p>
+        <div class="flex-row">
+          <button class="btn btn-white" data-goto="lessons">📘 Darslarni boshlash</button>
+          <button class="btn btn-ghost" data-goto="balance">⚖️ Tarozi Lab</button>
+          <button class="btn btn-ghost" data-goto="solver">🧮 Aqlli Yechuvchi</button>
+          <button class="btn btn-ghost" data-goto="practice">🎮 Mashq &amp; Bellashuv</button>
+          <button class="btn btn-ghost" data-goto="worksheet">🖨️ Ish varagʻi</button>
+        </div>
+      </div>
+
+      <div class="grid grid-stats" style="margin-bottom:20px;">
+        <div class="stat-box"><div class="stat-val" id="stat-solved">0</div><div class="stat-lbl">Ishlangan masalalar</div></div>
+        <div class="stat-box"><div class="stat-val" id="stat-accuracy">0%</div><div class="stat-lbl">Toʻgʻri javoblar</div></div>
+        <div class="stat-box"><div class="stat-val" id="stat-streak">0</div><div class="stat-lbl">Eng uzun seriya</div></div>
+        <div class="stat-box"><div class="stat-val" id="stat-lessons">0 / 6</div><div class="stat-lbl">Oʻzlashtirilgan darslar</div></div>
+        <div class="stat-box"><div class="stat-val" id="stat-xp">0</div><div class="stat-lbl">Jami XP</div></div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">🌍 Tenglamalarni oʻrganish usullari</h2>
+        <p class="muted small" style="margin-top:0;">Dunyo boʻylab eng samarali 6 ta pedagogik metodika bitta platformada jamlangan:</p>
+        <div class="grid grid-3">
+          <div class="method-card">
+            <div class="method-icon" style="background:var(--primary-soft);color:var(--primary);">⚖️</div>
+            <div><strong>Tarozi (Balance) modeli</strong><div class="small muted">Tenglikning ikki tomoniga bir xil amal bajarib muvozanatni saqlash.</div></div>
+          </div>
+          <div class="method-card">
+            <div class="method-icon" style="background:var(--accent-soft);color:var(--accent);">▭</div>
+            <div><strong>Kesma / Ustun (Bar) modeli</strong><div class="small muted">4-sinf uchun qism va butun munosabatini koʻrgazmali tushuntirish.</div></div>
+          </div>
+          <div class="method-card">
+            <div class="method-icon" style="background:var(--amber-soft);color:var(--amber);">±</div>
+            <div><strong>Algebra bloklari &amp; Nol juftlik</strong><div class="small muted">(+1) va (−1), (+x) va (−x) juftliklarini oʻzaro yoʻq qilish.</div></div>
+          </div>
+          <div class="method-card">
+            <div class="method-icon" style="background:var(--success-soft);color:var(--success);">↺</div>
+            <div><strong>Teskari amallar zanjiri</strong><div class="small muted">Murakkab tenglamani oxirgi amaldan boshlab qavatma-qavat yechish.</div></div>
+          </div>
+          <div class="method-card">
+            <div class="method-icon" style="background:var(--danger-soft);color:var(--danger);">🔍</div>
+            <div><strong>Xatolar tahlili</strong><div class="small muted">Klassik xatolarni aniqlash va tuzatish orqali chuqur tushunish.</div></div>
+          </div>
+          <div class="method-card">
+            <div class="method-icon" style="background:var(--primary-soft);color:var(--primary);">✓</div>
+            <div><strong>Tekshirish madaniyati</strong><div class="small muted">Topilgan ildizni asl tenglamaga qoʻyib LHS = RHS ekanini isbotlash.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">📌 Tezkor eslatma (Shpargalka)</h2>
+        <div class="grid grid-3">
+          <div style="background:var(--surface-2);padding:14px;border-radius:var(--radius-sm);border:1px solid var(--border);">
+            <strong>1. Ishoralar qoidasi</strong>
+            <div class="small" style="margin-top:6px;font-family:var(--mono);">
+              (+) · (+) = (+)<br>
+              (−) · (−) = (+)<br>
+              (+) · (−) = (−)<br>
+              −(a − b) = −a + b
+            </div>
+          </div>
+          <div style="background:var(--surface-2);padding:14px;border-radius:var(--radius-sm);border:1px solid var(--border);">
+            <strong>2. Qavsni ochish (Taqsimot)</strong>
+            <div class="small" style="margin-top:6px;font-family:var(--mono);">
+              a(b + c) = ab + ac<br>
+              a(b − c) = ab − ac<br>
+              Masalan: 3(x + 4) = 3x + 12
+            </div>
+          </div>
+          <div style="background:var(--surface-2);padding:14px;border-radius:var(--radius-sm);border:1px solid var(--border);">
+            <strong>3. Tenglik xossalari</strong>
+            <div class="small" style="margin-top:6px;">
+              • Ikki tomonga bir xil son qoʻshish/ayirish mumkin.<br>
+              • Ikkala tomonni nolga teng boʻlmagan bir xil songa koʻpaytirish/boʻlish mumkin.<br>
+              • Hadni koʻchirganda ishorasi qarama-qarshiga oʻzgaradi.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. DARSLAR ================= -->
+    <section id="tab-lessons" class="tab-panel">
+      <div class="sub-tabs" id="lesson-tabs"></div>
+      <div class="card" id="lesson-content"></div>
+    </section>
+
+    <!-- ================= 3. TAROZI LAB ================= -->
+    <section id="tab-balance" class="tab-panel">
+      <div class="card">
+        <div class="flex-between">
+          <div>
+            <h2 class="card-title">⚖️ Tarozi Lab — Interaktiv muvozanat</h2>
+            <p class="muted small" style="margin:0;">Tenglikning ikki tomoniga bir xil amal bajarib, bitta <strong>x</strong> ni ajratib oling!</p>
+          </div>
+          <div class="flex-row">
+            <button class="btn btn-sm btn-primary" id="bal-mode-challenge">🎯 Masalalar</button>
+            <button class="btn btn-sm" id="bal-mode-sandbox">🧪 Erkin qurish</button>
+          </div>
+        </div>
+
+        <div id="bal-challenge-bar" class="flex-row" style="margin-top:14px;">
+          <select class="select" id="bal-preset-select" aria-label="Masala tanlash">
+            <option value="0">x + 3 = 7</option>
+            <option value="1">2x + 1 = 9</option>
+            <option value="2">3x + 2 = x + 8</option>
+            <option value="3">4x + 1 = 2x + 7</option>
+            <option value="4">2x + 4 = 10</option>
+          </select>
+          <button class="btn btn-sm btn-accent" id="bal-random">🎲 Tasodifiy masala</button>
+          <button class="btn btn-sm" id="bal-reset">↺ Boshidan</button>
+          <span class="badge badge-primary" id="bal-status-badge">Muvozanatda!</span>
+          <span id="bal-zero-badge"></span>
+        </div>
+
+        <div id="bal-sandbox-bar" style="display:none;margin-top:14px;">
+          <div class="grid grid-2">
+            <div style="background:var(--surface-2);padding:10px;border-radius:var(--radius-sm);border:1px solid var(--border);">
+              <strong class="small">Chap palla (LHS):</strong>
+              <div class="flex-row" style="margin-top:6px;">
+                <button class="btn btn-sm" data-sb="L,x,1">+x</button>
+                <button class="btn btn-sm" data-sb="L,x,-1">−x</button>
+                <button class="btn btn-sm" data-sb="L,c,1">+1</button>
+                <button class="btn btn-sm" data-sb="L,c,-1">−1</button>
+              </div>
+            </div>
+            <div style="background:var(--surface-2);padding:10px;border-radius:var(--radius-sm);border:1px solid var(--border);">
+              <strong class="small">Oʻng palla (RHS):</strong>
+              <div class="flex-row" style="margin-top:6px;">
+                <button class="btn btn-sm" data-sb="R,x,1">+x</button>
+                <button class="btn btn-sm" data-sb="R,x,-1">−x</button>
+                <button class="btn btn-sm" data-sb="R,c,1">+1</button>
+                <button class="btn btn-sm" data-sb="R,c,-1">−1</button>
+              </div>
+            </div>
+          </div>
+          <div class="flex-row" style="margin-top:10px;">
+            <label class="small muted">Koʻrinmas x qiymati: <input type="number" id="bal-sb-target" class="input" style="width:80px;" value="3" /></label>
+            <button class="btn btn-sm btn-danger" id="bal-sb-clear">Tozalash</button>
+          </div>
+        </div>
+
+        <div class="scale-wrap" style="margin-top:14px;">
+          <svg id="balance-svg" viewBox="0 0 600 260" width="600" height="260" aria-label="Interaktiv tarozi">
+            <!-- Base & Pillar -->
+            <rect x="210" y="232" width="180" height="16" rx="6" fill="var(--border-strong)"/>
+            <rect x="292" y="100" width="16" height="134" rx="4" fill="var(--primary)"/>
+            <polygon points="300,82 282,110 318,110" fill="var(--accent)"/>
+            <!-- Rotating Beam Group -->
+            <g id="scale-beam" class="scale-beam">
+              <rect x="70" y="94" width="460" height="12" rx="6" fill="var(--primary)"/>
+              <circle cx="300" cy="100" r="8" fill="#fff" stroke="var(--primary)" stroke-width="3"/>
+              <!-- Left Pan -->
+              <line x1="120" y1="100" x2="70" y2="178" stroke="var(--border-strong)" stroke-width="3"/>
+              <line x1="120" y1="100" x2="170" y2="178" stroke="var(--border-strong)" stroke-width="3"/>
+              <path d="M40 178 Q120 202 200 178 Z" fill="var(--accent)"/>
+              <g id="pan-left-blocks"></g>
+              <!-- Right Pan -->
+              <line x1="480" y1="100" x2="430" y2="178" stroke="var(--border-strong)" stroke-width="3"/>
+              <line x1="480" y1="100" x2="530" y2="178" stroke="var(--border-strong)" stroke-width="3"/>
+              <path d="M400 178 Q480 202 560 178 Z" fill="var(--accent)"/>
+              <g id="pan-right-blocks"></g>
+            </g>
+          </svg>
+          <div>
+            <div class="pan-eq" id="bal-eq-display">x + 3 = 7</div>
+          </div>
+          <div id="bal-victory" style="display:none;margin-top:8px;">
+            <span class="badge badge-success pulse-badge" style="font-size:1rem;padding:8px 16px;">🎉 Barakalla! Tenglama yechildi!</span>
+            <button class="btn btn-sm btn-success" id="bal-next-btn" style="margin-left:8px;">Keyingi tarozi ▶</button>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <strong class="small">Ikkala tomonga bir xil amal bajaring:</strong>
+          <div class="flex-row" style="margin-top:8px;">
+            <button class="btn" data-op="addc,-1">−1</button>
+            <button class="btn" data-op="addc,1">+1</button>
+            <button class="btn" data-op="addx,-1">−x</button>
+            <button class="btn" data-op="addx,1">+x</button>
+            <button class="btn btn-accent" data-op="div,2">÷2</button>
+            <button class="btn btn-accent" data-op="div,3">÷3</button>
+            <button class="btn btn-accent" data-op="div,4">÷4</button>
+            <button class="btn btn-primary" data-op="mul,2">×2</button>
+          </div>
+          <div id="bal-msg" class="small muted" style="margin-top:8px;min-height:22px;font-weight:700;"></div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <strong class="small">Tarix / Qadamlar jurnali:</strong>
+          <div class="history-log" id="bal-history"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. AQLLI YECHUVCHI ================= -->
+    <section id="tab-solver" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">🧮 Aqlli Yechuvchi — Bosqichma-bosqich tahlil</h2>
+        <p class="muted small" style="margin-top:0;">Chiziqli tenglamalar, qavslar, kasrlar (<code>x/2</code>, <code>:</code>) va oddiy kvadrat tenglamalarni (<code>x² - 5x + 6 = 0</code>) aniq kasr arifmetikasi bilan yechadi.</p>
+
+        <div class="flex-row">
+          <input type="text" id="solver-input" class="input input-math" style="flex:1;min-width:220px;" value="4(2x - 1) - 3 = 3x + 11" placeholder="Masalan: 3x + 5 = 20" aria-label="Tenglama kiriting" />
+          <button class="btn btn-primary" id="solver-run">▶ Yechish</button>
+        </div>
+
+        <div class="flex-row" style="margin-top:10px;" id="solver-chips">
+          <span class="small muted">Tezkor misollar:</span>
+          <button class="chip">3x + 5 = 20</button>
+          <button class="chip">5x - 3 = 2x + 12</button>
+          <button class="chip">2(x + 4) = 18</button>
+          <button class="chip">4(2x - 1) - 3 = 3x + 11</button>
+          <button class="chip">(x + 6) : 3 = 5</button>
+          <button class="chip">x/2 + x/3 = 5</button>
+          <button class="chip">x² - 5x + 6 = 0</button>
+          <button class="chip">2x + 4 = 2(x + 2)</button>
+        </div>
+
+        <div class="keypad" id="solver-keypad" aria-label="Matematik klaviatura">
+          <button class="key-btn" data-k="x">x</button>
+          <button class="key-btn" data-k="+">+</button>
+          <button class="key-btn" data-k="-">-</button>
+          <button class="key-btn" data-k="·">·</button>
+          <button class="key-btn" data-k=":">:</button>
+          <button class="key-btn" data-k="=">=</button>
+          <button class="key-btn" data-k="(">(</button>
+          <button class="key-btn" data-k=")">)</button>
+          <button class="key-btn" data-k="/">/</button>
+          <button class="key-btn" data-k="²">²</button>
+          <button class="key-btn" data-k="BACK">←</button>
+          <button class="key-btn" data-k="CLR">Tozalash</button>
+        </div>
+      </div>
+
+      <div class="card" id="solver-result-card" style="display:none;">
+        <div class="flex-between" style="margin-bottom:12px;">
+          <h3 class="card-title" style="margin:0;">📋 Yechim bosqichlari</h3>
+          <div class="flex-row">
+            <button class="btn btn-sm" id="solver-prev">◀ Oldingi</button>
+            <button class="btn btn-sm btn-accent" id="solver-next">Keyingi ▶</button>
+            <button class="btn btn-sm btn-primary" id="solver-all">Hammasini koʻrsatish</button>
+          </div>
+        </div>
+        <div id="solver-steps"></div>
+      </div>
+    </section>
+
+    <!-- ================= 5. MASHQ & O'YIN ================= -->
+    <section id="tab-practice" class="tab-panel">
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-p="quiz">📝 Cheksiz Mashqlar</button>
+        <button class="sub-tab" data-p="detective">🔍 Xatoni Top</button>
+        <button class="sub-tab" data-p="arena">⏱️ Tezkor Bellashuv &amp; Reyting</button>
+      </div>
+
+      <!-- 5A. Cheksiz Mashqlar -->
+      <div id="p-quiz" class="card">
+        <div class="flex-between">
+          <h2 class="card-title" style="margin:0;">📝 Cheksiz Mashqlar</h2>
+          <div class="flex-row">
+            <select class="select" id="quiz-level" aria-label="Daraja">
+              <option value="g4">4-sinf (Oddiy)</option>
+              <option value="g5">5-sinf (Ikki qadam)</option>
+              <option value="g6">6-sinf (Ikki tomonda x)</option>
+              <option value="paren">Qavsli va Kasrli</option>
+              <option value="mod">Modul (|x − a| = b)</option>
+              <option value="quad">Kvadrat (x₁, x₂)</option>
+              <option value="mix">Aralash</option>
+            </select>
+            <button class="btn btn-sm btn-accent" id="quiz-new">Yangi masala</button>
+          </div>
+        </div>
+
+        <div style="margin:18px 0;padding:18px;background:var(--surface-2);border-radius:var(--radius);border:1.5px solid var(--border);text-align:center;">
+          <div class="small muted" id="quiz-prompt">Tenglamani yeching:</div>
+          <div id="quiz-eq" class="input-math" style="font-size:clamp(1.4rem,3vw,2rem);font-weight:900;margin:8px 0;color:var(--primary);"></div>
+          <div class="small muted" id="quiz-hint-text"></div>
+        </div>
+
+        <div class="flex-row" style="justify-content:center;">
+          <span style="font-weight:800;font-family:var(--mono);font-size:1.15rem;">x =</span>
+          <input type="text" id="quiz-answer" class="input input-math" style="max-width:220px;text-align:center;" placeholder="Javob (masalan: 5)" />
+          <button class="btn btn-primary" id="quiz-check">Tekshirish</button>
+          <button class="btn" id="quiz-hint-btn">💡 Yordam</button>
+          <button class="btn" id="quiz-sol-btn">Yechimni koʻrish</button>
+        </div>
+
+        <div id="quiz-feedback" style="margin-top:16px;"></div>
+      </div>
+
+      <!-- 5B. Xatoni Top -->
+      <div id="p-detective" class="card" style="display:none;">
+        <div class="flex-between">
+          <div>
+            <h2 class="card-title" style="margin:0;">🔍 Xatoni Top (Detektiv rejimi)</h2>
+            <p class="muted small" style="margin:4px 0 0;">Oʻquvchi yechimida <strong>bitta xato qadam</strong> bor. Uni toping va ustiga bosing!</p>
+          </div>
+          <button class="btn btn-sm btn-accent" id="det-new">Yangi yechim</button>
+        </div>
+        <div id="det-stage" style="margin-top:16px;"></div>
+        <div id="det-feedback" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- 5C. Tezkor Bellashuv -->
+      <div id="p-arena" class="card" style="display:none;">
+        <h2 class="card-title">⏱️ Tezkor Bellashuv &amp; Sinf Reytingi</h2>
+        <div id="arena-setup" class="grid grid-3" style="margin-bottom:14px;">
+          <input type="text" id="arena-name" class="input" placeholder="Ismingiz (masalan: Ali)" maxlength="24" />
+          <select class="select" id="arena-mode">
+            <option value="t60">60 soniya</option>
+            <option value="t90">90 soniya</option>
+            <option value="q10">10 ta savol</option>
+          </select>
+          <select class="select" id="arena-diff">
+            <option value="g4">4-sinf</option>
+            <option value="g5">5-sinf</option>
+            <option value="g6">6-sinf</option>
+            <option value="mix">Aralash</option>
+          </select>
+        </div>
+        <div class="flex-row" id="arena-start-wrap">
+          <button class="btn btn-primary" id="arena-start">🚀 Bellashuvni boshlash</button>
+        </div>
+
+        <div id="arena-play" style="display:none;">
+          <div class="flex-between" style="margin-bottom:8px;">
+            <strong id="arena-info">Savol 1 • Ball: 0</strong>
+            <span class="badge badge-amber" id="arena-combo">🔥 Seriya: 0</span>
+          </div>
+          <div class="timer-bar-wrap"><div class="timer-bar" id="arena-timer-bar"></div></div>
+          <div style="text-align:center;margin:20px 0;">
+            <div id="arena-eq" class="input-math" style="font-size:2rem;font-weight:900;color:var(--primary);"></div>
+          </div>
+          <div class="flex-row" style="justify-content:center;">
+            <input type="text" id="arena-input" class="input input-math" style="max-width:180px;text-align:center;" placeholder="Javob" />
+            <button class="btn btn-success" id="arena-submit">OK (Enter)</button>
+            <button class="btn btn-danger" id="arena-stop">Toʻxtatish</button>
+          </div>
+          <div id="arena-msg" style="text-align:center;margin-top:10px;font-weight:700;min-height:24px;"></div>
+        </div>
+
+        <div id="arena-summary" style="display:none;margin-top:14px;"></div>
+
+        <div style="margin-top:22px;">
+          <div class="flex-between" style="margin-bottom:8px;">
+            <h3 style="margin:0;">🏆 Top-10 Sinf Reytingi</h3>
+            <button class="btn btn-sm btn-danger" id="arena-clear-lb">Reytingni tozalash</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Oʻquvchi</th><th>Ball</th><th>Toʻgʻri</th><th>Rejim</th></tr></thead>
+              <tbody id="arena-lb-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. ISH VARAG'I ================= -->
+    <section id="tab-worksheet" class="tab-panel">
+      <div class="card no-print">
+        <h2 class="card-title">🖨️ Ish Varagʻi (Chop etish / PDF)</h2>
+        <div class="grid grid-3" style="margin-bottom:12px;">
+          <div>
+            <label class="small muted">Sarlavha</label>
+            <input type="text" id="ws-title-in" class="input" style="width:100%;" value="Tenglamalar boʻyicha amaliy ish varagʻi" />
+          </div>
+          <div>
+            <label class="small muted">Daraja / Mavzu</label>
+            <select class="select" id="ws-level" style="width:100%;">
+              <option value="g4">4-sinf (Oddiy)</option>
+              <option value="g5">5-sinf (Ikki qadam)</option>
+              <option value="g6">6-sinf: Ikki tomon</option>
+              <option value="paren">Qavsli &amp; Kasrli</option>
+              <option value="mix">Aralash</option>
+            </select>
+          </div>
+          <div>
+            <label class="small muted">Masalalar soni</label>
+            <select class="select" id="ws-count" style="width:100%;">
+              <option value="10">10 ta</option>
+              <option value="15">15 ta</option>
+              <option value="20" selected>20 ta</option>
+              <option value="30">30 ta</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex-between">
+          <label style="display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;">
+            <input type="checkbox" id="ws-key-check" checked style="width:18px;height:18px;" />
+            Oʻqituvchi uchun javoblar kalitini qoʻshish
+          </label>
+          <div class="flex-row">
+            <button class="btn btn-accent" id="ws-generate">🔄 Yangi variant</button>
+            <button class="btn btn-primary" id="ws-print">🖨️ Chop etish / PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ws-sheet" id="ws-output"></div>
+    </section>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    /* =====================================================
+       1. UTILITIES, SOUND (Web Audio API) & STORAGE
+       ===================================================== */
+    const $ = (id) => document.getElementById(id);
+    const STORAGE_KEY = 'tenglamalar_akademiyasi_v1';
+
+    const defaultState = {
+      theme: 'light',
+      sound: true,
+      xp: 0,
+      solved: 0,
+      correct: 0,
+      streak: 0,
+      bestStreak: 0,
+      lessonsDone: {},
+      leaderboard: []
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        return { ...defaultState, ...JSON.parse(raw) };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      updateHeaderAndStats();
+    }
+
+    function showToast(msg) {
+      const el = $('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    // Subtle Web Audio API synthesizer
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === 'ok') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now); osc.stop(now + 0.3);
+        } else if (type === 'bad') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.18);
+          gain.gain.setValueAtTime(0.07, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.24);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(420, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now); osc.stop(now + 0.09);
+        }
+      } catch {}
+    }
+
+    function addXP(amount, isQuizCorrect = null) {
+      state.xp += amount;
+      if (isQuizCorrect === true) {
+        state.solved += 1;
+        state.correct += 1;
+        state.streak += 1;
+        if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+      } else if (isQuizCorrect === false) {
+        state.solved += 1;
+        state.streak = 0;
+      }
+      saveState();
+    }
+
+    function updateHeaderAndStats() {
+      const lvl = Math.floor(state.xp / 100) + 1;
+      $('header-xp').textContent = `⭐ ${state.xp} XP • ${lvl}-daraja`;
+      $('stat-solved').textContent = state.solved;
+      const acc = state.solved ? Math.round((state.correct / state.solved) * 100) : 0;
+      $('stat-accuracy').textContent = acc + '%';
+      $('stat-streak').textContent = state.bestStreak;
+      const doneCount = Object.keys(state.lessonsDone).filter(k => state.lessonsDone[k]).length;
+      $('stat-lessons').textContent = `${doneCount} / 6`;
+      $('stat-xp').textContent = state.xp;
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function gcd(a, b) {
+      a = Math.abs(a); b = Math.abs(b);
+      while (b) { [a, b] = [b, a % b]; }
+      return a || 1;
+    }
+
+    /* =====================================================
+       2. EXACT RATIONAL ARITHMETIC (Frac) & PARSER
+       ===================================================== */
+    class Frac {
+      constructor(n, d = 1) {
+        if (d === 0) throw new Error("Nolga boʻlish mumkin emas!");
+        if (d < 0) { n = -n; d = -d; }
+        const g = gcd(n, d);
+        this.n = n / g;
+        this.d = d / g;
+      }
+      static from(val) {
+        if (val instanceof Frac) return val;
+        if (typeof val === 'number') {
+          if (Number.isInteger(val)) return new Frac(val, 1);
+          const s = String(val);
+          const parts = s.split('.');
+          const dec = parts[1].length;
+          return new Frac(Math.round(val * Math.pow(10, dec)), Math.pow(10, dec));
+        }
+        return Frac.parse(val);
+      }
+      static parse(str) {
+        const clean = String(str).trim().replace(',', '.').replace(/−/g, '-');
+        if (!clean) return null;
+        if (clean.includes('/')) {
+          const [p, q] = clean.split('/');
+          if (!p || !q || isNaN(p) || isNaN(q) || Number(q) === 0) return null;
+          return Frac.from(Number(p)).div(Frac.from(Number(q)));
+        }
+        const num = Number(clean);
+        if (isNaN(num)) return null;
+        return Frac.from(num);
+      }
+      add(o) { o = Frac.from(o); return new Frac(this.n * o.d + o.n * this.d, this.d * o.d); }
+      sub(o) { o = Frac.from(o); return new Frac(this.n * o.d - o.n * this.d, this.d * o.d); }
+      mul(o) { o = Frac.from(o); return new Frac(this.n * o.n, this.d * o.d); }
+      div(o) { o = Frac.from(o); if (o.n === 0) throw new Error("Nolga boʻlish!"); return new Frac(this.n * o.d, this.d * o.n); }
+      neg() { return new Frac(-this.n, this.d); }
+      isZero() { return this.n === 0; }
+      isInt() { return this.d === 1; }
+      eq(o) { o = Frac.from(o); return this.n === o.n && this.d === o.d; }
+      toNumber() { return this.n / this.d; }
+      toString() { return this.d === 1 ? String(this.n) : `${this.n}/${this.d}`; }
+      toPretty() {
+        if (this.d === 1) return String(this.n);
+        const dec = (this.n / this.d).toFixed(3).replace(/\.?0+$/, '');
+        return `${this.n}/${this.d} (≈ ${dec})`;
+      }
+    }
+
+    // Linear expression a*x + b
+    function linAdd(p, q) { return { a: p.a.add(q.a), b: p.b.add(q.b) }; }
+    function linSub(p, q) { return { a: p.a.sub(q.a), b: p.b.sub(q.b) }; }
+    function linMul(p, q) {
+      if (!p.a.isZero() && !q.a.isZero()) throw new Error("Kvadrat tenglama rejimi");
+      if (p.a.isZero()) return { a: q.a.mul(p.b), b: q.b.mul(p.b) };
+      return { a: p.a.mul(q.b), b: p.b.mul(q.b) };
+    }
+    function linDiv(p, q) {
+      if (!q.a.isZero()) throw new Error("Maxrajda noma'lum boʻlishi qoʻllab-quvvatlanmaydi.");
+      if (q.b.isZero()) throw new Error("Nolga boʻlish mumkin emas!");
+      return { a: p.a.div(q.b), b: p.b.div(q.b) };
+    }
+    function formatLin(p) {
+      const { a, b } = p;
+      let parts = [];
+      if (!a.isZero()) {
+        if (a.eq(new Frac(1))) parts.push('x');
+        else if (a.eq(new Frac(-1))) parts.push('-x');
+        else parts.push(`${a.toString()}x`);
+      }
+      if (!b.isZero() || parts.length === 0) {
+        if (parts.length === 0) parts.push(b.toString());
+        else if (b.n > 0) parts.push(`+ ${b.toString()}`);
+        else parts.push(`- ${b.neg().toString()}`);
+      }
+      return parts.join(' ');
+    }
+
+    function normalizeEqStr(s) {
+      return s.trim()
+        .replace(/−/g, '-')
+        .replace(/[·×]/g, '*')
+        .replace(/:/g, '/')
+        .replace(/,/g, '.')
+        .replace(/²/g, '^2')
+        .replace(/\s+/g, '');
+    }
+
+    function tokenize(expr) {
+      const tokens = [];
+      let i = 0;
+      while (i < expr.length) {
+        const ch = expr[i];
+        if (/[0-9.]/.test(ch)) {
+          let num = '';
+          while (i < expr.length && /[0-9.]/.test(expr[i])) num += expr[i++];
+          tokens.push({ t: 'num', v: Frac.from(Number(num)) });
+        } else if (ch === 'x' || ch === 'X') {
+          if (tokens.length > 0 && (tokens[tokens.length - 1].t === 'num' || tokens[tokens.length - 1].v === ')')) {
+            tokens.push({ t: 'op', v: '*' });
+          }
+          tokens.push({ t: 'var', v: 'x' });
+          i++;
+        } else if (ch === '(') {
+          if (tokens.length > 0 && (tokens[tokens.length - 1].t === 'num' || tokens[tokens.length - 1].t === 'var' || tokens[tokens.length - 1].v === ')')) {
+            tokens.push({ t: 'op', v: '*' });
+          }
+          tokens.push({ t: 'lp', v: '(' });
+          i++;
+        } else if (ch === ')') {
+          tokens.push({ t: 'rp', v: ')' });
+          i++;
+        } else if ('+-*/'.includes(ch)) {
+          tokens.push({ t: 'op', v: ch });
+          i++;
+        } else {
+          throw new Error(`Noma'lum belgi: "${ch}"`);
+        }
+      }
+      return tokens;
+    }
+
+    function parseLinear(exprStr) {
+      const tokens = tokenize(normalizeEqStr(exprStr));
+      let pos = 0;
+      const peek = () => tokens[pos];
+      const eat = () => tokens[pos++];
+
+      function parseExpr() {
+        let left = parseTerm();
+        while (peek() && peek().t === 'op' && (peek().v === '+' || peek().v === '-')) {
+          const op = eat().v;
+          const right = parseTerm();
+          left = op === '+' ? linAdd(left, right) : linSub(left, right);
+        }
+        return left;
+      }
+      function parseTerm() {
+        let left = parseFactor();
+        while (peek() && peek().t === 'op' && (peek().v === '*' || peek().v === '/')) {
+          const op = eat().v;
+          const right = parseFactor();
+          left = op === '*' ? linMul(left, right) : linDiv(left, right);
+        }
+        return left;
+      }
+      function parseFactor() {
+        const tok = peek();
+        if (!tok) throw new Error("Ifoda toʻliq emas.");
+        if (tok.t === 'op' && (tok.v === '+' || tok.v === '-')) {
+          eat();
+          const f = parseFactor();
+          return tok.v === '-' ? { a: f.a.neg(), b: f.b.neg() } : f;
+        }
+        if (tok.t === 'num') { eat(); return { a: new Frac(0), b: tok.v }; }
+        if (tok.t === 'var') { eat(); return { a: new Frac(1), b: new Frac(0) }; }
+        if (tok.t === 'lp') {
+          eat();
+          const val = parseExpr();
+          if (!peek() || peek().t !== 'rp') throw new Error("Yopilmagan qavs '('!");
+          eat();
+          return val;
+        }
+        throw new Error("Sintaksis xatosi.");
+      }
+      const res = parseExpr();
+      if (pos < tokens.length) throw new Error("Ortiqcha belgi topildi.");
+      return res;
+    }
+
+    function solveEquationDetailed(rawInput) {
+      const cleaned = normalizeEqStr(rawInput);
+      if (!cleaned.includes('=')) return { error: "Tenglamada '=' belgisi boʻlishi shart!" };
+      const sides = cleaned.split('=');
+      if (sides.length !== 2 || !sides[0] || !sides[1]) return { error: "Tenglamani toʻliq kiriting (chap = oʻng)." };
+
+      // Check simple quadratic ax^2 + bx + c = 0
+      if (cleaned.includes('^2')) {
+        const q = parseSimpleQuadratic(sides[0], sides[1]);
+        if (q) return q;
+      }
+
+      try {
+        const lhs = parseLinear(sides[0]);
+        const rhs = parseLinear(sides[1]);
+        const steps = [];
+        steps.push({ math: rawInput.trim(), note: "Asl tenglama." });
+        if (cleaned.includes('(') || cleaned.includes('/')) {
+          steps.push({
+            math: `${formatLin(lhs)} = ${formatLin(rhs)}`,
+            note: "Qavslarni ochdik, kasrlarni hisobladik va har ikki tomonni ixchamladik."
+          });
+        } else {
+          steps.push({
+            math: `${formatLin(lhs)} = ${formatLin(rhs)}`,
+            note: "Har ikki tomondagi oʻxshash hadlarni ixchamladik."
+          });
+        }
+
+        const totalA = lhs.a.sub(rhs.a);
+        const totalB = rhs.b.sub(lhs.b);
+
+        if (!rhs.a.isZero() || !lhs.b.isZero()) {
+          steps.push({
+            math: `${formatLin({ a: totalA, b: new Frac(0) })} = ${totalB.toString()}`,
+            note: "Noma'lumli hadlarni chapga, sonlarni oʻngga ishoralarini oʻzgartirib koʻchirdik."
+          });
+        }
+
+        if (totalA.isZero()) {
+          if (totalB.isZero()) {
+            steps.push({ math: "0 = 0", note: "Har qanday x soni uchun tenglik oʻrinli." });
+            steps.push({ math: "Cheksiz koʻp yechimga ega (Ayniyat)", note: "Tenglama ayniyat hisoblanadi." });
+          } else {
+            steps.push({ math: `0 = ${totalB.toString()}`, note: "Qarama-qarshilik! 0 hech qachon nolga teng boʻlmagan songa teng boʻla olmaydi." });
+            steps.push({ math: "Yechimga ega emas (∅)", note: "Bu tenglamaning ildizi yoʻq." });
+          }
+          return { steps, verify: null };
+        }
+
+        const ans = totalB.div(totalA);
+        if (!totalA.eq(new Frac(1))) {
+          steps.push({
+            math: `x = ${totalB.toString()} : (${totalA.toString()})`,
+            note: `Har ikki tomonni noma'lum oldidagi koeffitsiyent (${totalA.toString()}) ga boʻlamiz.`
+          });
+        }
+        steps.push({
+          math: `x = ${ans.toPretty()}`,
+          note: "Aniq yechim (tenglama ildizi)."
+        });
+
+        const checkL = lhs.a.mul(ans).add(lhs.b);
+        const checkR = rhs.a.mul(ans).add(rhs.b);
+        return {
+          steps,
+          verify: `Tekshirish (x = ${ans.toString()}): Chap tomon = ${checkL.toString()}, Oʻng tomon = ${checkR.toString()} → ${checkL.toString()} = ${checkR.toString()} ✓`
+        };
+      } catch (err) {
+        return { error: err.message || "Tenglamani tahlil qilib boʻlmadi." };
+      }
+    }
+
+    function parseSimpleQuadratic(lhsStr, rhsStr) {
+      if (rhsStr !== '0') return { error: "Kvadrat tenglamani oʻng tomoni 0 qilib kiriting. Masalan: x² - 5x + 6 = 0" };
+      const s = lhsStr.replace(/-/g, '+-');
+      const terms = s.split('+').filter(Boolean);
+      let a = 0, b = 0, c = 0;
+      for (const t of terms) {
+        if (t.includes('x^2')) {
+          const coef = t.replace('*x^2', '').replace('x^2', '');
+          a += coef === '' ? 1 : coef === '-' ? -1 : Number(coef);
+        } else if (t.includes('x')) {
+          const coef = t.replace('*x', '').replace('x', '');
+          b += coef === '' ? 1 : coef === '-' ? -1 : Number(coef);
+        } else {
+          c += Number(t);
+        }
+      }
+      if (isNaN(a) || isNaN(b) || isNaN(c) || a === 0) return null;
+      const D = b * b - 4 * a * c;
+      const steps = [
+        { math: `${lhsStr.replace('^2', '²')} = 0`, note: `Koeffitsiyentlar: a = ${a}, b = ${b}, c = ${c}.` },
+        { math: `D = (${b})² − 4·(${a})·(${c}) = ${D}`, note: "Diskriminantni hisoblaymiz: D = b² − 4ac." }
+      ];
+      if (D < 0) {
+        steps.push({ math: "D < 0 → Haqiqiy yechimga ega emas (∅)", note: "Manfiy sondan haqiqiy kvadrat ildiz chiqmaydi." });
+        return { steps, verify: null };
+      }
+      if (D === 0) {
+        const x = new Frac(-b, 2 * a);
+        steps.push({ math: `x = ${-b} / ${2 * a} = ${x.toPretty()}`, note: "D = 0 boʻlgani uchun bitta ildiz mavjud." });
+        return { steps, verify: `Tekshirish: x = ${x.toString()} qoʻyilsa, natija 0 chiqadi ✓` };
+      }
+      const sq = Math.sqrt(D);
+      const x1 = (-b - sq) / (2 * a);
+      const x2 = (-b + sq) / (2 * a);
+      const x1Str = Number.isInteger(x1) ? String(x1) : x1.toFixed(3);
+      const x2Str = Number.isInteger(x2) ? String(x2) : x2.toFixed(3);
+      steps.push({ math: `√D = √${D} = ${Number.isInteger(sq) ? sq : sq.toFixed(3)}`, note: "Diskriminantdan ildiz chiqaramiz." });
+      steps.push({ math: `x₁ = ${x1Str},   x₂ = ${x2Str}`, note: `x₁,₂ = (−b ± √D) / (2a) formulasi orqali.` });
+      return { steps, verify: `Tekshirish: Ikkala ildiz ham tenglamani 0 ga aylantiradi ✓` };
+    }
+
+    /* =====================================================
+       3. THEME, SOUND & NAVIGATION
+       ===================================================== */
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      $('btn-theme').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+    }
+    applyTheme();
+    $('btn-sound').textContent = state.sound ? '🔊' : '🔇';
+
+    $('btn-theme').addEventListener('click', () => {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState();
+      playTone('click');
+    });
+    $('btn-sound').addEventListener('click', () => {
+      state.sound = !state.sound;
+      $('btn-sound').textContent = state.sound ? '🔊' : '🔇';
+      saveState();
+      if (state.sound) playTone('click');
+    });
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabId}`));
+      playTone('click');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.goto)));
+    $('brand-home').addEventListener('click', () => switchTab('home'));
+
+    /* =====================================================
+       4. LESSONS MODULE (6 LEVELS + SVG VISUALS)
+       ===================================================== */
+    const LESSONS = [
+      {
+        id: 'l1',
+        title: '1. 4-sinf: Oddiy',
+        heading: '4-sinf: Oddiy tenglamalar (Qism va Butun)',
+        intro: 'Qoʻshish, ayirish, koʻpaytirish va boʻlishga oid barcha 6 ta asosiy tur: x + a = b, a − x = b, x − a = b, a·x = b, x : a = b, a : x = b.',
+        svg: () => `
+          <svg viewBox="0 0 520 120" width="520" height="120">
+            <text x="260" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="var(--text)">Kesma / Ustun (Bar) modeli: x + 15 = 42</text>
+            <rect x="40" y="34" width="440" height="32" rx="6" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="260" y="55" text-anchor="middle" font-size="14" font-weight="800" fill="var(--primary)">Butun: 42</text>
+            <rect x="40" y="74" width="280" height="32" rx="6" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="180" y="95" text-anchor="middle" font-size="14" font-weight="800" fill="var(--accent)">Noma'lum qism: x = ?</text>
+            <rect x="326" y="74" width="154" height="32" rx="6" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+            <text x="403" y="95" text-anchor="middle" font-size="14" font-weight="800" fill="var(--amber)">Ma'lum qism: 15</text>
+          </svg>`,
+        steps: [
+          { math: 'x + 15 = 42', note: 'x — noma\'lum qoʻshiluvchi (qism), 15 — ma\'lum qoʻshiluvchi (qism), 42 — yigʻindi (butun).' },
+          { math: 'x = 42 − 15', note: 'Noma\'lum qismni topish uchun butundan ma\'lum qismni ayiramiz.' },
+          { math: 'x = 27', note: 'Tenglama ildizi topildi.' }
+        ],
+        verify: 'Tekshirish: 27 + 15 = 42 → 42 = 42 ✓'
+      },
+      {
+        id: 'l2',
+        title: '2. 5-sinf: Koʻp qadam',
+        heading: '5-sinf: Koʻp qadamli tenglamalar',
+        intro: 'Teskari amallar zanjiri orqali oxirgi bajarilgan amaldan boshlab ichkari qavatga qarab yechamiz.',
+        svg: () => `
+          <svg viewBox="0 0 520 110" width="520" height="110">
+            <rect x="20" y="25" width="90" height="44" rx="10" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="65" y="52" text-anchor="middle" font-weight="800" font-size="15" fill="var(--primary)">x</text>
+            <text x="145" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">×3 →</text>
+            <text x="145" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="var(--danger)">← :3</text>
+            <rect x="180" y="25" width="110" height="44" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="235" y="52" text-anchor="middle" font-weight="800" font-size="15" fill="var(--accent)">3x</text>
+            <text x="330" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="var(--success)">+5 →</text>
+            <text x="330" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="var(--danger)">← −5</text>
+            <rect x="370" y="25" width="130" height="44" rx="10" fill="var(--amber-soft)" stroke="var(--amber)" stroke-width="2"/>
+            <text x="435" y="52" text-anchor="middle" font-weight="800" font-size="15" fill="var(--amber)">3x + 5 = 20</text>
+          </svg>`,
+        steps: [
+          { math: '3x + 5 = 20', note: 'Oxirgi amal "+5". Demak, teskarisi "−5" dan boshlaymiz.' },
+          { math: '3x = 20 − 5', note: 'Ikkala tomondan 5 ni ayiramiz.' },
+          { math: '3x = 15', note: 'Endi "×3" ning teskarisi ":3" amalini bajaramiz.' },
+          { math: 'x = 15 : 3 = 5', note: 'Tenglama ildizi x = 5.' }
+        ],
+        verify: 'Tekshirish: 3·5 + 5 = 15 + 5 = 20 → 20 = 20 ✓'
+      },
+      {
+        id: 'l3',
+        title: '3. 6-sinf: Ikki tomon',
+        heading: '6-sinf & Olimpiada: Ikki tomonda noma\'lum',
+        intro: '5x − 3 = 2x + 12 kabi tenglamalarni Tarozi usuli yoki hadlarni koʻchirib oʻtkazish (ishorasini oʻzgartirish) orqali yechamiz.',
+        svg: () => `
+          <svg viewBox="0 0 520 96" width="520" height="96">
+            <rect x="30" y="24" width="200" height="48" rx="10" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="130" y="54" text-anchor="middle" font-size="16" font-weight="800" fill="var(--primary)">5x − 3</text>
+            <text x="260" y="54" text-anchor="middle" font-size="22" font-weight="900" fill="var(--text)">=</text>
+            <rect x="290" y="24" width="200" height="48" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="390" y="54" text-anchor="middle" font-size="16" font-weight="800" fill="var(--accent)">2x + 12</text>
+            <text x="260" y="88" text-anchor="middle" font-size="12" font-weight="700" fill="var(--danger)">2x chapga (−2x), −3 oʻngga (+3) boʻlib koʻchadi</text>
+          </svg>`,
+        steps: [
+          { math: '5x − 3 = 2x + 12', note: 'Noma\'lumlar ikkala tomonda qatnashmoqda.' },
+          { math: '5x − 2x = 12 + 3', note: '2x chapga (−2x), −3 esa oʻngga (+3) ishorasi oʻzgarib koʻchdi.' },
+          { math: '3x = 15', note: 'Oʻxshash hadlarni ixchamladik.' },
+          { math: 'x = 15 : 3 = 5', note: 'Ikkala tomonni 3 ga boʻldik.' }
+        ],
+        verify: 'Tekshirish: Chap = 5·5−3 = 22, Oʻng = 2·5+12 = 22 → 22 = 22 ✓'
+      },
+      {
+        id: 'l4',
+        title: '4. Qavsli & Kasrli',
+        heading: 'Qavsli, Kasrli va Proporsiya',
+        intro: 'Taqsimot qonuni a(b + c) = ab + ac, maxrajlardan EKUK orqali qutulish va proporsiya xossasi (a/b = c/d → a·d = b·c).',
+        svg: null,
+        steps: [
+          { math: 'x/2 + x/3 = 5', note: '2 va 3 ning EKUKi = 6.' },
+          { math: '6·(x/2) + 6·(x/3) = 6·5', note: 'Kasrdan qutulish uchun har bir hadni 6 ga koʻpaytiramiz.' },
+          { math: '3x + 2x = 30', note: 'Maxrajlar qisqardi.' },
+          { math: '5x = 30 → x = 6', note: 'Oʻxshash hadlarni qoʻshib, 5 ga boʻldik.' }
+        ],
+        verify: 'Tekshirish: 6/2 + 6/3 = 3 + 2 = 5 → 5 = 5 ✓'
+      },
+      {
+        id: 'l5',
+        title: '5. Modul',
+        heading: 'Modul tenglamalar: |x − a| = b',
+        intro: 'Modul — son oʻqida a nuqtadan x gacha boʻlgan masofa. |x − 3| = 5 degani 3 dan 5 birlik masofada joylashgan sonlar.',
+        svg: () => `
+          <svg viewBox="0 0 520 110" width="520" height="110">
+            <line x1="30" y1="62" x2="490" y2="62" stroke="var(--text)" stroke-width="2.5"/>
+            <circle cx="110" cy="62" r="7" fill="var(--success)"/>
+            <text x="110" y="90" text-anchor="middle" font-weight="800" fill="var(--success)">−2</text>
+            <circle cx="260" cy="62" r="7" fill="var(--primary)"/>
+            <text x="260" y="90" text-anchor="middle" font-weight="800" fill="var(--primary)">3 (markaz)</text>
+            <circle cx="410" cy="62" r="7" fill="var(--success)"/>
+            <text x="410" y="90" text-anchor="middle" font-weight="800" fill="var(--success)">8</text>
+            <path d="M110 46 Q185 16 260 46" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+            <text x="185" y="25" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent)">5 birlik</text>
+            <path d="M260 46 Q335 16 410 46" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+            <text x="335" y="25" text-anchor="middle" font-size="12" font-weight="800" fill="var(--accent)">5 birlik</text>
+          </svg>`,
+        steps: [
+          { math: '|x − 3| = 5', note: '5 > 0 boʻlgani uchun tenglama ikkita holatga ajraladi.' },
+          { math: 'x − 3 = 5  yoki  x − 3 = −5', note: '3 nuqtadan oʻngga va chapga 5 birlik.' },
+          { math: 'x₁ = 8,   x₂ = −2', note: 'Ikkita yechim topildi.' }
+        ],
+        verify: 'Tekshirish: |8−3| = |5| = 5 ✓  va  |−2−3| = |−5| = 5 ✓'
+      },
+      {
+        id: 'l6',
+        title: '6. Kvadrat & 2×2',
+        heading: 'Kvadrat tenglama & 2×2 Sistema',
+        intro: 'ax² + bx + c = 0 tenglama diskriminant D = b² − 4ac orqali yechiladi. Agar D > 0 — 2 ta ildiz, D = 0 — 1 ta ildiz, D < 0 — haqiqiy ildiz yoʻq.',
+        svg: () => `
+          <svg viewBox="0 0 520 120" width="520" height="120">
+            <line x1="20" y1="88" x2="160" y2="88" stroke="var(--border-strong)" stroke-width="2"/>
+            <path d="M40 28 Q90 120 140 28" fill="none" stroke="var(--success)" stroke-width="3"/>
+            <text x="90" y="110" text-anchor="middle" font-size="12" font-weight="800" fill="var(--success)">D &gt; 0 (2 ildiz)</text>
+
+            <line x1="190" y1="88" x2="330" y2="88" stroke="var(--border-strong)" stroke-width="2"/>
+            <path d="M210 28 Q260 148 310 28" fill="none" stroke="var(--amber)" stroke-width="3"/>
+            <text x="260" y="110" text-anchor="middle" font-size="12" font-weight="800" fill="var(--amber)">D = 0 (1 ildiz)</text>
+
+            <line x1="360" y1="88" x2="500" y2="88" stroke="var(--border-strong)" stroke-width="2"/>
+            <path d="M380 20 Q430 92 480 20" fill="none" stroke="var(--danger)" stroke-width="3"/>
+            <text x="430" y="110" text-anchor="middle" font-size="12" font-weight="800" fill="var(--danger)">D &lt; 0 (0 ildiz)</text>
+          </svg>`,
+        steps: [
+          { math: 'x² − 5x + 6 = 0', note: 'a = 1, b = −5, c = 6.' },
+          { math: 'D = (−5)² − 4·1·6 = 25 − 24 = 1', note: 'D > 0 boʻlgani uchun 2 ta ildiz bor.' },
+          { math: 'x₁ = (5 − 1)/2 = 2,  x₂ = (5 + 1)/2 = 3', note: 'Oʻrniga qoʻyish usuli bilan 2×2 sistema: { x+y=5, x−y=1 } → x=3, y=2.' }
+        ],
+        verify: 'Tekshirish: 2²−5·2+6 = 0 ✓  va  3²−5·3+6 = 0 ✓'
+      }
+    ];
+
+    let curLessonIdx = 0;
+    let curStepIdx = 0;
+    let autoPlayTimer = null;
+
+    function stopLessonAuto() {
+      if (autoPlayTimer) { clearInterval(autoPlayTimer); autoPlayTimer = null; }
+    }
+
+    function renderLessonTabs() {
+      const wrap = $('lesson-tabs');
+      wrap.innerHTML = LESSONS.map((l, idx) => {
+        const done = state.lessonsDone[l.id];
+        return `<button class="sub-tab ${idx === curLessonIdx ? 'active' : ''} ${done ? 'done' : ''}" data-lidx="${idx}">${l.title} ${done ? '✓' : ''}</button>`;
+      }).join('');
+      wrap.querySelectorAll('.sub-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopLessonAuto();
+          curLessonIdx = Number(btn.dataset.lidx);
+          curStepIdx = 0;
+          renderLessonTabs();
+          renderLessonContent();
+          playTone('click');
+        });
+      });
+    }
+
+    function renderLessonContent() {
+      const L = LESSONS[curLessonIdx];
+      const done = !!state.lessonsDone[L.id];
+      const dots = L.steps.map((_, i) => `<span class="p-dot ${i <= curStepIdx ? 'filled' : ''}"></span>`).join('');
+      const stepsHtml = L.steps.map((s, i) => `
+        <div class="step-box ${i === curStepIdx ? 'active-step' : ''} ${i > curStepIdx ? 'hidden-step' : ''}">
+          <div class="step-math">${i + 1}. ${s.math}</div>
+          <div class="step-note">${s.note}</div>
+        </div>
+      `).join('');
+
+      $('lesson-content').innerHTML = `
+        <div class="flex-between">
+          <h2 class="card-title" style="margin:0;">${L.heading}</h2>
+          <button class="btn btn-sm ${done ? 'btn-success' : 'btn-primary'}" id="btn-mark-lesson">
+            ${done ? 'Oʻzlashtirilgan ✓' : 'Darsni oʻzlashtirdim ✓'}
+          </button>
+        </div>
+        <p class="muted" style="margin:8px 0 14px;">${L.intro}</p>
+        ${L.svg ? `<div class="svg-stage" style="margin-bottom:16px;">${L.svg()}</div>` : ''}
+        <div class="flex-between" style="margin-bottom:12px;">
+          <div class="flex-row">
+            <button class="btn btn-sm" id="ls-reset">⏮ Boshidan</button>
+            <button class="btn btn-sm" id="ls-prev">◀ Oldingi</button>
+            <button class="btn btn-sm btn-accent" id="ls-next">▶ Keyingi qadam</button>
+            <button class="btn btn-sm btn-primary" id="ls-auto">⏯ Avto-ijro</button>
+          </div>
+          <div class="progress-dots">${dots}</div>
+        </div>
+        ${stepsHtml}
+        ${curStepIdx >= L.steps.length - 1 ? `<div class="verify-box">${L.verify}</div>` : ''}
+      `;
+
+      $('ls-reset').onclick = () => { stopLessonAuto(); curStepIdx = 0; renderLessonContent(); };
+      $('ls-prev').onclick = () => { stopLessonAuto(); curStepIdx = Math.max(0, curStepIdx - 1); renderLessonContent(); };
+      $('ls-next').onclick = () => { stopLessonAuto(); curStepIdx = Math.min(L.steps.length - 1, curStepIdx + 1); renderLessonContent(); };
+      $('ls-auto').onclick = () => {
+        if (autoPlayTimer) { stopLessonAuto(); showToast("Avto-ijro toʻxtatildi"); return; }
+        curStepIdx = 0;
+        renderLessonContent();
+        autoPlayTimer = setInterval(() => {
+          if (curStepIdx < L.steps.length - 1) { curStepIdx++; renderLessonContent(); }
+          else stopLessonAuto();
+        }, 1600);
+      };
+      $('btn-mark-lesson').onclick = () => {
+        if (!state.lessonsDone[L.id]) {
+          state.lessonsDone[L.id] = true;
+          addXP(20);
+          playTone('ok');
+          showToast("🎉 Dars oʻzlashtirildi! +20 XP");
+          renderLessonTabs();
+          renderLessonContent();
+        }
+      };
+    }
+
+    /* =====================================================
+       5. TAROZI LAB (INTERACTIVE BALANCE SCALE)
+       ===================================================== */
+    const BAL_PRESETS = [
+      { lx: 1, lc: 3, rx: 0, rc: 7, target: 4 },
+      { lx: 2, lc: 1, rx: 0, rc: 9, target: 4 },
+      { lx: 3, lc: 2, rx: 1, rc: 8, target: 3 },
+      { lx: 4, lc: 1, rx: 2, rc: 7, target: 3 },
+      { lx: 2, lc: 4, rx: 0, rc: 10, target: 3 }
+    ];
+    let balMode = 'challenge';
+    let balState = { ...BAL_PRESETS[0], history: [] };
+
+    function fmtSide(x, c) {
+      let p = [];
+      if (x !== 0) p.push(x === 1 ? 'x' : x === -1 ? '−x' : `${x}x`);
+      if (c !== 0 || p.length === 0) {
+        if (p.length === 0) p.push(String(c));
+        else p.push(c > 0 ? `+ ${c}` : `− ${Math.abs(c)}`);
+      }
+      return p.join(' ');
+    }
+
+    function drawPanBlocks(gId, cx, xCnt, cCnt) {
+      const g = $(gId);
+      let items = [];
+      const absX = Math.min(Math.abs(xCnt), 8);
+      const absC = Math.min(Math.abs(cCnt), 12);
+      for (let i = 0; i < absX; i++) items.push({ t: 'x', s: xCnt > 0 ? 1 : -1 });
+      for (let i = 0; i < absC; i++) items.push({ t: 'c', s: cCnt > 0 ? 1 : -1 });
+      let html = '';
+      const cols = 4;
+      items.forEach((it, idx) => {
+        const col = idx % cols;
+        const row = Math.floor(idx / cols);
+        const bx = cx - 54 + col * 29;
+        const by = 152 - row * 26;
+        if (it.t === 'x') {
+          const fill = it.s > 0 ? '#1E3A8A' : '#DC2626';
+          html += `<rect x="${bx}" y="${by}" width="25" height="22" rx="4" fill="${fill}"/><text x="${bx + 12.5}" y="${by + 15}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${it.s > 0 ? 'x' : '−x'}</text>`;
+        } else {
+          const fill = it.s > 0 ? '#D97706' : '#334155';
+          html += `<circle cx="${bx + 12.5}" cy="${by + 11}" r="11" fill="${fill}"/><text x="${bx + 12.5}" y="${by + 15}" text-anchor="middle" font-size="10" font-weight="800" fill="#fff">${it.s > 0 ? '1' : '−1'}</text>`;
+        }
+      });
+      g.innerHTML = html;
+    }
+
+    function renderBalance() {
+      const { lx, lc, rx, rc, target } = balState;
+      const lhsVal = lx * target + lc;
+      const rhsVal = rx * target + rc;
+      const diff = lhsVal - rhsVal;
+      const angle = Math.max(-14, Math.min(14, -diff * 2.2));
+      $('scale-beam').style.transform = `rotate(${angle}deg)`;
+      drawPanBlocks('pan-left-blocks', 120, lx, lc);
+      drawPanBlocks('pan-right-blocks', 480, rx, rc);
+      $('bal-eq-display').textContent = `${fmtSide(lx, lc)} = ${fmtSide(rx, rc)}`;
+
+      const badge = $('bal-status-badge');
+      if (diff === 0) {
+        badge.textContent = 'Tenglik saqlandi!';
+        badge.className = 'badge badge-success';
+      } else {
+        badge.textContent = diff > 0 ? 'Chap tomon ogʻirroq' : 'Oʻng tomon ogʻirroq';
+        badge.className = 'badge badge-amber';
+      }
+
+      const solved = (lx === 1 && lc === 0 && rx === 0) || (rx === 1 && rc === 0 && lx === 0);
+      $('bal-victory').style.display = (solved && diff === 0) ? 'block' : 'none';
+      if (solved && diff === 0) playTone('ok');
+
+      $('bal-history').innerHTML = balState.history.length
+        ? balState.history.map(h => `<div class="history-item"><span>${h.op}</span><strong>${h.eq}</strong></div>`).join('')
+        : '<div class="muted small">Hali amal bajarilmadi.</div>';
+    }
+
+    function flashZeroPair(msg) {
+      $('bal-zero-badge').innerHTML = `<span class="badge badge-danger pulse-badge">${msg}</span>`;
+      clearTimeout(flashZeroPair._t);
+      flashZeroPair._t = setTimeout(() => { $('bal-zero-badge').innerHTML = ''; }, 1800);
+    }
+
+    function loadBalPreset(idx) {
+      const p = BAL_PRESETS[idx] || BAL_PRESETS[0];
+      balState = { ...p, history: [{ op: 'Boshlangʻich', eq: `${fmtSide(p.lx, p.lc)} = ${fmtSide(p.rx, p.rc)}` }] };
+      $('bal-msg').textContent = '';
+      renderBalance();
+    }
+
+    $('bal-preset-select').addEventListener('change', (e) => loadBalPreset(Number(e.target.value)));
+    $('bal-reset').addEventListener('click', () => loadBalPreset(Number($('bal-preset-select').value)));
+    $('bal-random').addEventListener('click', () => {
+      const t = randInt(1, 6);
+      const lx = randInt(2, 5);
+      const rx = randInt(0, lx - 1);
+      const lc = randInt(1, 6);
+      const rc = (lx - rx) * t + lc;
+      balState = { lx, lc, rx, rc, target: t, history: [{ op: 'Tasodifiy', eq: `${fmtSide(lx, lc)} = ${fmtSide(rx, rc)}` }] };
+      $('bal-msg').textContent = '';
+      renderBalance();
+    });
+    $('bal-next-btn').addEventListener('click', () => {
+      const sel = $('bal-preset-select');
+      const next = (Number(sel.value) + 1) % BAL_PRESETS.length;
+      sel.value = String(next);
+      loadBalPreset(next);
+    });
+
+    $('bal-mode-challenge').addEventListener('click', () => {
+      balMode = 'challenge';
+      $('bal-mode-challenge').classList.add('btn-primary');
+      $('bal-mode-sandbox').classList.remove('btn-primary');
+      $('bal-challenge-bar').style.display = 'flex';
+      $('bal-sandbox-bar').style.display = 'none';
+      loadBalPreset(Number($('bal-preset-select').value));
+    });
+    $('bal-mode-sandbox').addEventListener('click', () => {
+      balMode = 'sandbox';
+      $('bal-mode-sandbox').classList.add('btn-primary');
+      $('bal-mode-challenge').classList.remove('btn-primary');
+      $('bal-challenge-bar').style.display = 'none';
+      $('bal-sandbox-bar').style.display = 'block';
+      balState = { lx: 2, lc: 1, rx: 1, rc: 4, target: Number($('bal-sb-target').value) || 3, history: [] };
+      renderBalance();
+    });
+    $('bal-sb-target').addEventListener('input', (e) => {
+      balState.target = Number(e.target.value) || 0;
+      renderBalance();
+    });
+    $('bal-sb-clear').addEventListener('click', () => {
+      balState.lx = 0; balState.lc = 0; balState.rx = 0; balState.rc = 0; balState.history = [];
+      renderBalance();
+    });
+    document.querySelectorAll('[data-sb]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [side, kind, d] = btn.dataset.sb.split(',');
+        const delta = Number(d);
+        if (side === 'L') { if (kind === 'x') balState.lx += delta; else balState.lc += delta; }
+        else { if (kind === 'x') balState.rx += delta; else balState.rc += delta; }
+        playTone('click');
+        renderBalance();
+      });
+    });
+
+    document.querySelectorAll('[data-op]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const [op, valStr] = btn.dataset.op.split(',');
+        const val = Number(valStr);
+        let label = '';
+        if (op === 'addc') {
+          const hadPos = balState.lc > 0 || balState.rc > 0;
+          const hadNeg = balState.lc < 0 || balState.rc < 0;
+          balState.lc += val; balState.rc += val;
+          label = val > 0 ? `+${val}` : `${val}`;
+          if ((val < 0 && hadPos) || (val > 0 && hadNeg)) flashZeroPair('Nol juftlik: (+1) + (−1) = 0');
+        } else if (op === 'addx') {
+          const hadPos = balState.lx > 0 || balState.rx > 0;
+          const hadNeg = balState.lx < 0 || balState.rx < 0;
+          balState.lx += val; balState.rx += val;
+          label = val > 0 ? `+x` : `−x`;
+          if ((val < 0 && hadPos) || (val > 0 && hadNeg)) flashZeroPair('Nol juftlik: (+x) + (−x) = 0');
+        } else if (op === 'mul') {
+          balState.lx *= val; balState.lc *= val; balState.rx *= val; balState.rc *= val;
+          label = `×${val}`;
+        } else if (op === 'div') {
+          if (balState.lx % val !== 0 || balState.lc % val !== 0 || balState.rx % val !== 0 || balState.rc % val !== 0) {
+            $('bal-msg').textContent = `⚠ Hamma hadlar ${val} ga qoldiqsiz boʻlinmaydi! Avval sonlarni ixchamlang.`;
+            playTone('bad');
+            return;
+          }
+          balState.lx /= val; balState.lc /= val; balState.rx /= val; balState.rc /= val;
+          label = `÷${val}`;
+        }
+        $('bal-msg').textContent = `Ikkala tomonga "${label}" amali bajarildi.`;
+        balState.history.push({ op: label, eq: `${fmtSide(balState.lx, balState.lc)} = ${fmtSide(balState.rx, balState.rc)}` });
+        playTone('click');
+        renderBalance();
+      });
+    });
+
+    /* =====================================================
+       6. SMART SOLVER MODULE
+       ===================================================== */
+    let solverStepsData = [];
+    let solverVerifyText = null;
+    let solverShownCount = 0;
+
+    function renderSolverSteps() {
+      const box = $('solver-steps');
+      let html = solverStepsData.map((s, i) => `
+        <div class="step-box ${i === solverShownCount - 1 ? 'active-step' : ''} ${i >= solverShownCount ? 'hidden-step' : ''}">
+          <div class="step-math">${i + 1}. ${s.math}</div>
+          <div class="step-note">${s.note}</div>
+        </div>
+      `).join('');
+      if (solverVerifyText && solverShownCount >= solverStepsData.length) {
+        html += `<div class="verify-box">${solverVerifyText}</div>`;
+      }
+      box.innerHTML = html;
+    }
+
+    function runSolver() {
+      const input = $('solver-input').value.trim();
+      const res = solveEquationDetailed(input);
+      $('solver-result-card').style.display = 'block';
+      if (res.error) {
+        $('solver-steps').innerHTML = `<div class="step-box" style="border-color:var(--danger);background:var(--danger-soft);"><strong>Xatolik:</strong> ${res.error}</div>`;
+        playTone('bad');
+        return;
+      }
+      solverStepsData = res.steps;
+      solverVerifyText = res.verify;
+      solverShownCount = res.steps.length;
+      renderSolverSteps();
+      playTone('ok');
+    }
+
+    $('solver-run').addEventListener('click', runSolver);
+    $('solver-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') runSolver(); });
+    $('solver-prev').addEventListener('click', () => { solverShownCount = Math.max(1, solverShownCount - 1); renderSolverSteps(); });
+    $('solver-next').addEventListener('click', () => { solverShownCount = Math.min(solverStepsData.length, solverShownCount + 1); renderSolverSteps(); });
+    $('solver-all').addEventListener('click', () => { solverShownCount = solverStepsData.length; renderSolverSteps(); });
+
+    $('solver-chips').querySelectorAll('.chip').forEach(c => {
+      c.addEventListener('click', () => { $('solver-input').value = c.textContent; runSolver(); });
+    });
+    $('solver-keypad').querySelectorAll('.key-btn').forEach(k => {
+      k.addEventListener('click', () => {
+        const inp = $('solver-input');
+        const v = k.dataset.k;
+        if (v === 'CLR') inp.value = '';
+        else if (v === 'BACK') inp.value = inp.value.slice(0, -1);
+        else inp.value += v;
+        inp.focus();
+      });
+    });
+
+    /* =====================================================
+       7. PROBLEM GENERATOR (Practice, Arena, Worksheet)
+       ===================================================== */
+    function generateProblem(level) {
+      if (level === 'mix') {
+        const pool = ['g4', 'g5', 'g6', 'paren'];
+        level = pool[randInt(0, pool.length - 1)];
+      }
+      if (level === 'g4') {
+        const t = randInt(0, 3);
+        const x = randInt(2, 25);
+        const a = randInt(3, 20);
+        if (t === 0) return { eq: `x + ${a} = ${x + a}`, ans: [x], hint: `Butundan ma'lum qoʻshiluvchini ayiring: ${x + a} − ${a}` };
+        if (t === 1) return { eq: `x − ${a} = ${x}`, ans: [x + a], hint: `Ayirmaga ayriluvchini qoʻshing: ${x} + ${a}` };
+        if (t === 2) { const m = randInt(2, 9); return { eq: `${m} · x = ${m * x}`, ans: [x], hint: `Koʻpaytmani ${m} ga boʻling.` }; }
+        const d = randInt(2, 8);
+        return { eq: `x : ${d} = ${randInt(2, 12)}`, ans: [0], hint: '' };
+      }
+      if (level === 'g5') {
+        const a = randInt(2, 7);
+        const x = randInt(2, 12);
+        const b = randInt(1, 15);
+        return Math.random() > 0.5
+          ? { eq: `${a}x + ${b} = ${a * x + b}`, ans: [x], hint: `Avval ${b} ni ayiring, soʻng ${a} ga boʻling.` }
+          : { eq: `${a}x − ${b} = ${a * x - b}`, ans: [x], hint: `Avval ${b} ni qoʻshing, soʻng ${a} ga boʻling.` };
+      }
+      if (level === 'g6') {
+        const c = randInt(1, 5);
+        const a = c + randInt(1, 5);
+        const x = randInt(-5, 10) || 3;
+        const b = randInt(-10, 12);
+        const d = (a - c) * x + b;
+        return {
+          eq: `${a}x ${b >= 0 ? '+ ' + b : '− ' + Math.abs(b)} = ${c}x ${d >= 0 ? '+ ' + d : '− ' + Math.abs(d)}`,
+          ans: [x],
+          hint: `x li hadlarni chapga, sonlarni oʻngga ishoralarini oʻzgartirib koʻchiring.`
+        };
+      }
+      if (level === 'paren') {
+        const a = randInt(2, 5);
+        const b = randInt(1, 6);
+        const x = randInt(1, 10);
+        const c = a * (x + b);
+        return { eq: `${a}(x + ${b}) = ${c}`, ans: [x], hint: `Qavsni oching yoki ikkala tomonni ${a} ga boʻling.` };
+      }
+      if (level === 'mod') {
+        const a = randInt(1, 9);
+        const b = randInt(2, 8);
+        return {
+          eq: `|x − ${a}| = ${b}`,
+          ans: [a - b, a + b],
+          hint: `Ikki holat: x − ${a} = ${b} va x − ${a} = −${b}. Vergul bilan yozing.`
+        };
+      }
+      // quad
+      const r1 = randInt(-6, 6);
+      const r2 = randInt(-6, 6);
+      const b = -(r1 + r2);
+      const c = r1 * r2;
+      const bStr = b === 0 ? '' : b > 0 ? ` + ${b}x` : ` − ${Math.abs(b)}x`;
+      const cStr = c === 0 ? '' : c > 0 ? ` + ${c}` : ` − ${Math.abs(c)}`;
+      return {
+        eq: `x²${bStr}${cStr} = 0`,
+        ans: r1 === r2 ? [r1] : [r1, r2].sort((u, v) => u - v),
+        hint: `Diskriminant D = b² − 4ac formulasidan foydalaning. Ildizlarni vergul bilan yozing.`
+      };
+    }
+
+    function safeGen(level) {
+      const p = generateProblem(level);
+      if (p.eq.includes('x : ')) {
+        const m = p.eq.match(/x : (\d+) = (\d+)/);
+        if (m) {
+          p.ans = [Number(m[1]) * Number(m[2])];
+          p.hint = `Boʻlinmani (${m[2]}) boʻluvchi (${m[1]}) ga koʻpaytiring.`;
+        }
+      }
+      return p;
+    }
+
+    /* =====================================================
+       8. PRACTICE ARENA (3 SUB-MODES)
+       ===================================================== */
+    document.querySelectorAll('[data-p]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-p]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const id = btn.dataset.p;
+        $('p-quiz').style.display = id === 'quiz' ? 'block' : 'none';
+        $('p-detective').style.display = id === 'detective' ? 'block' : 'none';
+        $('p-arena').style.display = id === 'arena' ? 'block' : 'none';
+        playTone('click');
+      });
+    });
+
+    // 8A. Quiz
+    let curQuiz = null;
+    function newQuiz() {
+      curQuiz = safeGen($('quiz-level').value);
+      $('quiz-eq').textContent = curQuiz.eq;
+      $('quiz-answer').value = '';
+      $('quiz-hint-text').textContent = '';
+      $('quiz-feedback').innerHTML = '';
+      $('quiz-answer').focus();
+    }
+    $('quiz-new').addEventListener('click', newQuiz);
+    $('quiz-level').addEventListener('change', newQuiz);
+    $('quiz-hint-btn').addEventListener('click', () => {
+      if (curQuiz) $('quiz-hint-text').textContent = `💡 Yordam: ${curQuiz.hint}`;
+    });
+    $('quiz-sol-btn').addEventListener('click', () => {
+      if (!curQuiz) return;
+      $('quiz-feedback').innerHTML = `<div class="verify-box">Toʻgʻri javob: <strong>x = ${curQuiz.ans.join(', ')}</strong></div>`;
+    });
+
+    function checkQuiz() {
+      if (!curQuiz) return;
+      const raw = $('quiz-answer').value.trim().replace(',', '.');
+      if (!raw) return;
+      const parts = raw.split(/[;, ]+/).filter(Boolean).map(p => Frac.parse(p)).filter(Boolean);
+      const expected = curQuiz.ans.map(n => Frac.from(n));
+      let ok = false;
+      if (parts.length === expected.length) {
+        const s1 = parts.map(f => f.toNumber()).sort((a, b) => a - b);
+        const s2 = expected.map(f => f.toNumber()).sort((a, b) => a - b);
+        ok = s1.every((v, i) => Math.abs(v - s2[i]) < 1e-6);
+      }
+      if (ok) {
+        addXP(15, true);
+        playTone('ok');
+        $('quiz-feedback').innerHTML = `<div class="verify-box">✅ Barakalla! Toʻgʻri javob! (+15 XP)</div>`;
+      } else {
+        addXP(0, false);
+        playTone('bad');
+        let diag = 'Qayta urinib koʻring yoki "Yordam" tugmasini bosing.';
+        if (parts.length === 1 && expected.length === 1 && parts[0].toNumber() === -expected[0].toNumber()) {
+          diag = 'Ishoraga e\'tibor bering! Qarshi ishorali son topdingiz.';
+        }
+        $('quiz-feedback').innerHTML = `<div class="step-box" style="border-color:var(--danger);background:var(--danger-soft);">❌ Notoʻgʻri. ${diag}</div>`;
+      }
+    }
+    $('quiz-check').addEventListener('click', checkQuiz);
+    $('quiz-answer').addEventListener('keydown', (e) => { if (e.key === 'Enter') checkQuiz(); });
+
+    // 8B. Detective (Error Spotting)
+    const DETECTIVE_CASES = [
+      { steps: ['2(x + 3) = 14', '2x + 3 = 14', '2x = 11', 'x = 5.5'], errIdx: 1, why: 'Qavsni ochishda 2 ni 3 ga ham koʻpaytirish kerak edi: 2x + 6 = 14 → x = 4.' },
+      { steps: ['5x − 4 = 2x + 11', '5x − 2x = 11 − 4', '3x = 7', 'x = 7/3'], errIdx: 1, why: '−4 ni oʻngga koʻchirganda ishorasi +4 ga oʻzgarishi kerak edi: 11 + 4 = 15 → x = 5.' },
+      { steps: ['3x + 6 = 15', '3x = 15 + 6', '3x = 21', 'x = 7'], errIdx: 1, why: '+6 ni oʻngga koʻchirganda −6 boʻlishi kerak edi: 15 − 6 = 9 → x = 3.' },
+      { steps: ['4x = 20', 'x = 20 · 4', 'x = 80'], errIdx: 1, why: '4 koʻpaytuvchi boʻlgani uchun boʻlish kerak: x = 20 : 4 = 5.' },
+      { steps: ['x : 3 = 6', 'x = 6 : 3', 'x = 2'], errIdx: 1, why: 'Boʻlinuvchini topish uchun koʻpaytirish kerak: x = 6 · 3 = 18.' },
+      { steps: ['−(x − 5) = 2', '−x − 5 = 2', '−x = 7', 'x = −7'], errIdx: 1, why: 'Qavs oldidagi minus barcha ishoralarni oʻzgartiradi: −x + 5 = 2 → x = 3.' }
+    ];
+    let curDet = null;
+    function newDetective() {
+      curDet = DETECTIVE_CASES[randInt(0, DETECTIVE_CASES.length - 1)];
+      $('det-feedback').innerHTML = '';
+      $('det-stage').innerHTML = curDet.steps.map((s, i) => `
+        <button class="err-step" data-didx="${i}"><span>${i + 1}-qadam: ${s}</span><span class="small muted">Tanlash</span></button>
+      `).join('');
+      $('det-stage').querySelectorAll('.err-step').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.didx);
+          $('det-stage').querySelectorAll('.err-step').forEach(b => b.disabled = true);
+          if (idx === curDet.errIdx) {
+            btn.classList.add('right-pick');
+            addXP(20, true);
+            playTone('ok');
+            $('det-feedback').innerHTML = `<div class="verify-box">🎉 Topdingiz! (+20 XP) ${curDet.why}</div>`;
+          } else {
+            btn.classList.add('wrong-pick');
+            $('det-stage').querySelector(`[data-didx="${curDet.errIdx}"]`).classList.add('actual-error');
+            addXP(0, false);
+            playTone('bad');
+            $('det-feedback').innerHTML = `<div class="step-box" style="border-color:var(--danger);background:var(--danger-soft);">❌ Xato qadam ${curDet.errIdx + 1}-qadam edi. ${curDet.why}</div>`;
+          }
+        });
+      });
+    }
+    $('det-new').addEventListener('click', newDetective);
+
+    // 8C. Arena (Timed Classroom Challenge)
+    let arenaTimer = null;
+    let arena = { active: false, score: 0, correct: 0, combo: 0, left: 60, total: 60, mode: 't60', qCount: 0, cur: null };
+
+    function renderLeaderboard() {
+      const lb = state.leaderboard || [];
+      $('arena-lb-body').innerHTML = lb.length
+        ? lb.map((r, i) => `<tr><td>${i + 1}</td><td><strong>${r.name}</strong></td><td>${r.score}</td><td>${r.correct}</td><td>${r.mode}</td></tr>`).join('')
+        : '<tr><td colspan="5" class="muted">Hali natijalar yoʻq. Birinchi boʻlib bellashing!</td></tr>';
+    }
+    $('arena-clear-lb').addEventListener('click', () => {
+      state.leaderboard = [];
+      saveState();
+      renderLeaderboard();
+    });
+
+    function nextArenaQ() {
+      arena.cur = safeGen($('arena-diff').value);
+      arena.qCount++;
+      $('arena-eq').textContent = arena.cur.eq;
+      $('arena-input').value = '';
+      $('arena-input').focus();
+      $('arena-info').textContent = arena.mode === 'q10'
+        ? `Savol ${arena.qCount} / 10 • Ball: ${arena.score}`
+        : `Qolgan vaqt: ${arena.left}s • Ball: ${arena.score}`;
+      $('arena-combo').textContent = `🔥 Seriya: ${arena.combo}`;
+    }
+
+    function finishArena() {
+      clearInterval(arenaTimer);
+      arena.active = false;
+      $('arena-play').style.display = 'none';
+      $('arena-start-wrap').style.display = 'flex';
+      const name = $('arena-name').value.trim() || 'Oʻquvchi';
+      const modeLbl = $('arena-mode').options[$('arena-mode').selectedIndex].text;
+      state.leaderboard.push({ name, score: arena.score, correct: arena.correct, mode: modeLbl });
+      state.leaderboard.sort((a, b) => b.score - a.score);
+      state.leaderboard = state.leaderboard.slice(0, 10);
+      saveState();
+      renderLeaderboard();
+      $('arena-summary').style.display = 'block';
+      $('arena-summary').innerHTML = `<div class="verify-box">🏁 Bellashuv yakunlandi! <strong>${name}</strong> — Ball: <strong>${arena.score}</strong>, Toʻgʻri javoblar: <strong>${arena.correct}</strong></div>`;
+      playTone('ok');
+    }
+
+    $('arena-start').addEventListener('click', () => {
+      const m = $('arena-mode').value;
+      arena = {
+        active: true, score: 0, correct: 0, combo: 0,
+        mode: m, qCount: 0, cur: null,
+        left: m === 't90' ? 90 : 60,
+        total: m === 't90' ? 90 : 60
+      };
+      $('arena-summary').style.display = 'none';
+      $('arena-start-wrap').style.display = 'none';
+      $('arena-play').style.display = 'block';
+      $('arena-msg').textContent = '';
+      $('arena-timer-bar').style.width = '100%';
+      nextArenaQ();
+      if (m !== 'q10') {
+        clearInterval(arenaTimer);
+        arenaTimer = setInterval(() => {
+          arena.left--;
+          $('arena-timer-bar').style.width = `${(arena.left / arena.total) * 100}%`;
+          $('arena-info').textContent = `Qolgan vaqt: ${arena.left}s • Ball: ${arena.score}`;
+          if (arena.left <= 0) finishArena();
+        }, 1000);
+      }
+    });
+
+    function submitArena() {
+      if (!arena.active || !arena.cur) return;
+      const f = Frac.parse($('arena-input').value);
+      if (f && Math.abs(f.toNumber() - arena.cur.ans[0]) < 1e-6) {
+        arena.combo++;
+        const pts = 10 + (arena.combo >= 3 ? 5 : 0);
+        arena.score += pts;
+        arena.correct++;
+        addXP(pts, true);
+        playTone('ok');
+        $('arena-msg').textContent = `✅ Toʻgʻri! +${pts} ball`;
+      } else {
+        arena.combo = 0;
+        addXP(0, false);
+        playTone('bad');
+        $('arena-msg').textContent = `❌ Notoʻgʻri (Javob: ${arena.cur.ans[0]})`;
+      }
+      if (arena.mode === 'q10' && arena.qCount >= 10) finishArena();
+      else nextArenaQ();
+    }
+    $('arena-submit').addEventListener('click', submitArena);
+    $('arena-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') submitArena(); });
+    $('arena-stop').addEventListener('click', finishArena);
+
+    /* =====================================================
+       9. WORKSHEET GENERATOR (MONOCHROME PRINT)
+       ===================================================== */
+    function generateWorksheet() {
+      const title = $('ws-title-in').value.trim() || 'Tenglamalar boʻyicha amaliy ish varagʻi';
+      const level = $('ws-level').value;
+      const count = Number($('ws-count').value) || 20;
+      const includeKey = $('ws-key-check').checked;
+      const items = [];
+      for (let i = 0; i < count; i++) items.push(safeGen(level));
+      const linesCount = count >= 30 ? 2 : count >= 20 ? 3 : 4;
+      const linesHtml = '<div class="ws-line"></div>'.repeat(linesCount);
+
+      const gridHtml = items.map((it, i) => `
+        <div class="ws-item">
+          <div><span class="ws-num">${i + 1}</span><span class="ws-eq">${it.eq}</span></div>
+          ${linesHtml}
+        </div>
+      `).join('');
+
+      const keyHtml = includeKey ? `
+        <div class="ws-answer-key">
+          <h3 style="margin:0 0 10px;">Oʻqituvchi uchun javoblar kaliti</h3>
+          <div class="ws-key-grid">
+            ${items.map((it, i) => `<div><strong>${i + 1}.</strong> x = ${it.ans.join(', ')}</div>`).join('')}
+          </div>
+        </div>` : '';
+
+      $('ws-output').innerHTML = `
+        <div class="ws-header">
+          <div>
+            <h2 class="ws-title">${title}</h2>
+            <div style="font-size:0.88rem;margin-top:4px;">Oʻquvchi F.I.Sh.: _____________________________</div>
+          </div>
+          <div style="font-size:0.88rem;text-align:right;">
+            Sinf: ________ &nbsp; Sana: ____________<br/>
+            Ball / Baho: ________
+          </div>
+        </div>
+        <div class="ws-grid">${gridHtml}</div>
+        ${keyHtml}
+      `;
+    }
+    $('ws-generate').addEventListener('click', generateWorksheet);
+    $('ws-title-in').addEventListener('input', generateWorksheet);
+    $('ws-level').addEventListener('change', generateWorksheet);
+    $('ws-count').addEventListener('change', generateWorksheet);
+    $('ws-key-check').addEventListener('change', generateWorksheet);
+    $('ws-print').addEventListener('click', () => window.print());
+
+    /* =====================================================
+       10. INITIALIZATION
+       ===================================================== */
+    updateHeaderAndStats();
+    renderLessonTabs();
+    renderLessonContent();
+    loadBalPreset(0);
+    newQuiz();
+    newDetective();
+    renderLeaderboard();
+    generateWorksheet();
+  })();
+  </script>
+</body>
+</html>
